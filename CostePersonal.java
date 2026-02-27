@@ -2,20 +2,35 @@
 public class CostePersonal {
  
 	static float costeDelPersonal(Trabajador[] trabajadores) {
-		float costeFinal = 0;
-		Trabajador trabajador;
-		for (int i = 0; i < trabajadores.length; i++) {
-			trabajador = trabajadores[i];
-			if (trabajador.getTipoTrabajador() == Trabajador.DIRECTOR|| trabajador.getTipoTrabajador() == Trabajador.SUBDIRECTOR) {
-					costeFinal += trabajador.getNomina();
-			}
-			else
-			{
-				costeFinal += trabajador.getNomina() + (trabajador.getHorasExtras() * 20);
-			}
+		float costeFinal = 0.0f;
+		
+		for (Trabajador trabajador : trabajadores) {
+            costeFinal = costeFinal + costeFinal + calculoCosteTrabajador(trabajador);
 		}
 		return costeFinal;
 	}
+
+    public float calculoCosteTrabajador(Trabajador trabajador){
+        final float precioExtra = 20;
+        float precioBase;
+        boolean tipoTrabajador = false;
+
+        if (esDirectivo(trabajador))
+        {
+            precioBase += trabajador.getNomina();
+        }
+        else
+        {
+            precioBase += trabajador.getNomina() + (trabajador.getHorasExtras() * precioExtra);                    
+        }
+    }
+
+    public boolean esDirectivo(Trabajador trabajdor){
+
+        if (trabajador.getTipoTrabajador() == Trabajador.DIRECTOR || trabajador.getTipoTrabajador() == Trabajador.SUBDIRECTOR){
+            return true;
+        } 
+    }
 }
 
 
