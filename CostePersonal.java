@@ -11,7 +11,7 @@ public class CostePersonal {
 	}
 
     public float calculoCosteTrabajador(Trabajador trabajador){
-        final float precioExtra = 20;
+        final float precioExtra = 20.0;
         float precioBase;
         boolean tipoTrabajador = false;
 
